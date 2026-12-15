@@ -242,6 +242,46 @@ export function initializeAllStorage() {
       }
       window.localStorage.setItem('mahavir_footer_copyright_v9', '1');
     }
+    if (!window.localStorage.getItem('mahavir_branches_real_v10')) {
+      const rawLocs = window.localStorage.getItem(STORAGE_KEYS.LOCATIONS);
+      const defaultsById = Object.fromEntries(
+        (CONTENT_DEFAULTS[STORAGE_KEYS.LOCATIONS] || []).map((loc) => [loc.id, loc])
+      );
+      if (rawLocs) {
+        const parsedLocs = safeParseJSON(rawLocs, null);
+        if (Array.isArray(parsedLocs)) {
+          const updatedLocs = parsedLocs.map((loc) => {
+            const def = defaultsById[loc.id];
+            if (!def) return loc;
+            return {
+              ...def,
+              phone: loc.phone || def.phone,
+              whatsapp: loc.whatsapp || def.whatsapp,
+              email: loc.email || def.email,
+              images: Array.isArray(loc.images) && loc.images.length > 0 ? loc.images : def.images,
+              availableServices:
+                Array.isArray(loc.availableServices) && loc.availableServices.length > 0
+                  ? loc.availableServices
+                  : def.availableServices,
+              assignedDoctors:
+                Array.isArray(loc.assignedDoctors) && loc.assignedDoctors.length > 0
+                  ? loc.assignedDoctors
+                  : def.assignedDoctors,
+            };
+          });
+          saveKey(STORAGE_KEYS.LOCATIONS, updatedLocs);
+        }
+      }
+      const rawSettings = window.localStorage.getItem(STORAGE_KEYS.SETTINGS);
+      if (rawSettings) {
+        const parsedSettings = safeParseJSON(rawSettings, null);
+        if (parsedSettings && /demo branches/i.test(parsedSettings.contactNotice || '')) {
+          parsedSettings.contactNotice = CONTENT_DEFAULTS[STORAGE_KEYS.SETTINGS].contactNotice;
+          saveKey(STORAGE_KEYS.SETTINGS, parsedSettings);
+        }
+      }
+      window.localStorage.setItem('mahavir_branches_real_v10', '1');
+    }
   } catch {
     // Ignore migration errors
   }
