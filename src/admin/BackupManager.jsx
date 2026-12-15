@@ -126,12 +126,14 @@ export default function BackupManager() {
               </tr>
             </thead>
             <tbody>
-              {Object.entries(storageStats.breakdown || {}).map(([k, bytes]) => (
-                <tr key={k}>
-                  <td><code>{k}</code></td>
-                  <td>{bytes.toLocaleString()} B</td>
-                </tr>
-              ))}
+              {Object.entries(storageStats.breakdown || {})
+                .filter(([k]) => !/gallery/i.test(k) && !/_v\d+$/.test(k))
+                .map(([k, bytes]) => (
+                  <tr key={k}>
+                    <td><code>{k}</code></td>
+                    <td>{bytes.toLocaleString()} B</td>
+                  </tr>
+                ))}
             </tbody>
           </table>
         </div>

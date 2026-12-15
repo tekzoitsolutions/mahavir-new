@@ -1,6 +1,16 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Info, ShieldCheck, Sparkles } from 'lucide-react';
+import { motion } from 'framer-motion';
+import {
+  ArrowRight,
+  CheckCircle2,
+  ClipboardCheck,
+  HeartPulse,
+  Info,
+  Microscope,
+  ShieldCheck,
+  Stethoscope,
+} from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 import PageBanner, { PAGE_BANNERS } from '../components/PageBanner';
 import ServiceCard from '../components/ServiceCard';
@@ -27,16 +37,60 @@ export default function Wellness() {
 
       <PageBanner
         eyebrow={ws.eyebrow || 'Preventive & Wellness Vision'}
-        title={ws.heading || 'Discover a New Approach to Wellness.'}
-        description={ws.description || 'Explore personalized wellness, preventive health and medically supervised care.'}
+        title={ws.heading || 'Wellness With Medical Precision'}
+        description={
+          ws.description ||
+          'Preventive care, recovery support and lifestyle guidance shaped around your health profile—not trends or generic protocols.'
+        }
         image={PAGE_BANNERS.wellness}
       />
 
-      {/* Longevium-inspired Physician-Supervised Approach */}
+      <section className="wellness-intro-section section">
+        <div className="container">
+          <div className="wellness-intro-grid">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.55 }}
+            >
+              <div className="eyebrow">A Guided Wellness Journey</div>
+              <h2 className="section-title">Care begins with understanding.</h2>
+              <p className="wellness-intro-copy">
+                Every recommendation should follow a conversation, a clinical assessment and—when
+                appropriate—objective testing. Our approach avoids one-size-fits-all plans and
+                unverified promises.
+              </p>
+            </motion.div>
+
+            <div className="wellness-stat-grid">
+              {[
+                { icon: Stethoscope, value: '01', label: 'Physician-led assessment' },
+                { icon: Microscope, value: '02', label: 'Evidence-informed screening' },
+                { icon: ClipboardCheck, value: '03', label: 'Individualised follow-up' },
+              ].map((item, idx) => (
+                <motion.div
+                  key={item.value}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.45, delay: idx * 0.07 }}
+                  className="wellness-stat-card"
+                >
+                  <item.icon size={22} />
+                  <span>{item.value}</span>
+                  <strong>{item.label}</strong>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="section section-ivory">
         <div className="container">
           <div className="editorial-rule">
-            <span>Clinical Wellness Methodology</span>
+            <span>Clinical Wellness Standard</span>
             <span>Physician-Guided</span>
           </div>
 
@@ -44,22 +98,29 @@ export default function Wellness() {
             {[
               {
                 title: 'Consultation Before Intervention',
-                desc: 'Every proposed IV or preventive protocol begins with a clinical history review and physician assessment rather than off-the-shelf drips.',
+                desc: 'A proposed wellness protocol begins with a clinical history review and physician assessment—not an off-the-shelf package.',
               },
               {
                 title: 'Diagnostic Clarity',
-                desc: 'Recommendations are informed by objective laboratory baselines and individual health parameters where clinically appropriate.',
+                desc: 'Recommendations are informed by individual health parameters and laboratory findings where clinically appropriate.',
               },
               {
                 title: 'Verified Medical Claims Only',
-                desc: 'Mahavir Clinic maintains strict editorial governance: unverified wellness categories remain unpublished until formally approved by clinic leadership.',
+                desc: 'Unverified wellness categories remain unpublished until formally reviewed and approved by clinic leadership.',
               },
             ].map((pillar, i) => (
-              <div key={i} className="luxury-card" style={{ padding: '1.65rem' }}>
-                <ShieldCheck size={22} color="#D4A017" style={{ marginBottom: '0.85rem' }} />
-                <h2 style={{ fontSize: '1.45rem', marginBottom: '0.5rem' }}>{pillar.title}</h2>
+              <motion.div
+                key={pillar.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: i * 0.06 }}
+                className="luxury-card wellness-principle-card"
+              >
+                <ShieldCheck size={23} color="#D4A017" />
+                <h3>{pillar.title}</h3>
                 <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', lineHeight: 1.65 }}>{pillar.desc}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
 
@@ -68,6 +129,10 @@ export default function Wellness() {
               <div className="section-header">
                 <div className="eyebrow">Approved Wellness Offerings</div>
                 <h2 className="section-title">Clinic-Approved Wellness Services</h2>
+                <p className="section-subtitle">
+                  The options below have been formally approved for publication. Your clinician
+                  remains responsible for determining whether any offering is suitable for you.
+                </p>
               </div>
               <div className="grid-3">
                 {publishedWellness.map((item, idx) => (
@@ -75,6 +140,7 @@ export default function Wellness() {
                     key={item.id}
                     service={item}
                     index={idx}
+                    showReadMore={false}
                     onEnquire={(w) => scrollToForm(w.name)}
                   />
                 ))}
@@ -82,10 +148,12 @@ export default function Wellness() {
             </>
           ) : (
             <div>
-              <div className="notice-banner" style={{ marginBottom: '2rem' }}>
+              <div className="wellness-review-banner" style={{ marginBottom: '2rem' }}>
                 <Info size={18} color="#D4A017" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <div>
-                  <strong>Pending Clinic Verification:</strong> The {wellness.length} IV Therapy &amp; Wellness categories below are currently staged as <strong>proposed content templates</strong> and kept unpublished until reviewed and approved by Mahavir Clinic. No guaranteed health outcomes or confirmed treatments are claimed. Clinic administrators can review and approve offerings in{' '}
+                  <strong>Pending clinic verification.</strong> The {wellness.length} categories below
+                  are proposed templates, not confirmed treatments. They remain unpublished until
+                  reviewed and approved by Mahavir Clinic leadership.{' '}
                   <Link to="/admin/wellness" style={{ textDecoration: 'underline', fontWeight: 600, color: '#A87912' }}>
                     Admin &rarr; IV &amp; Wellness
                   </Link>.
@@ -94,33 +162,39 @@ export default function Wellness() {
 
               <div className="grid-2" style={{ gap: '1.35rem' }}>
                 {wellness.map((item) => (
-                  <div key={item.id} className="luxury-card" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1rem', overflow: 'hidden' }}>
-                    <div>
+                  <motion.article
+                    key={item.id}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.42 }}
+                    className="wellness-offering-card"
+                  >
+                    <div className="wellness-offering-content">
                       {item.image && (
-                        <div style={{ height: '185px', margin: '-1.5rem -1.5rem 1.15rem', overflow: 'hidden', background: '#F4ECDA' }}>
+                        <div className="wellness-offering-image">
                           <img
                             src={item.image}
                             alt={item.name}
                             loading="lazy"
-                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                           />
+                          <span className="badge badge-demo">Proposed</span>
                         </div>
                       )}
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.65rem', flexWrap: 'wrap' }}>
-                        <span className="badge badge-demo">Proposed · Unpublished</span>
+                      <div className="wellness-offering-body">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.65rem', flexWrap: 'wrap' }}>
                         <span className="badge badge-neutral">{item.category}</span>
-                      </div>
-                      <h3 style={{ fontSize: '1.45rem', marginBottom: '0.45rem' }}>{item.name}</h3>
-                      <p style={{ fontSize: '0.91rem', color: 'var(--text-secondary)', marginBottom: '0.6rem' }}>
-                        {item.description}
-                      </p>
-                      <div style={{ fontSize: '0.84rem', color: 'var(--text-primary)', display: 'flex', gap: '0.45rem', alignItems: 'flex-start', marginBottom: '0.35rem' }}>
-                        <Sparkles size={14} color="#D4A017" style={{ flexShrink: 0, marginTop: '3px' }} />
-                        <span><strong>Proposed Purpose:</strong> {item.purpose}</span>
-                      </div>
-                      <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', display: 'flex', gap: '0.45rem', alignItems: 'flex-start' }}>
-                        <CheckCircle2 size={14} color="#A87912" style={{ flexShrink: 0, marginTop: '3px' }} />
-                        <span><strong>Consultation Scope:</strong> {item.consultationInfo}</span>
+                        </div>
+                        <h3>{item.name}</h3>
+                        <p>{item.description}</p>
+                        <div className="wellness-offering-detail">
+                          <HeartPulse size={16} />
+                          <span><strong>Proposed purpose</strong><br />{item.purpose}</span>
+                        </div>
+                        <div className="wellness-offering-detail muted">
+                          <CheckCircle2 size={16} />
+                          <span><strong>Consultation scope</strong><br />{item.consultationInfo}</span>
+                        </div>
                       </div>
                     </div>
 
@@ -128,11 +202,10 @@ export default function Wellness() {
                       type="button"
                       onClick={() => scrollToForm('General Wellness Consultation Enquiry')}
                       className="btn btn-outline-dark btn-sm"
-                      style={{ alignSelf: 'flex-start' }}
                     >
-                      Register Consultation Interest
+                      Register consultation interest <ArrowRight size={14} />
                     </button>
-                  </div>
+                  </motion.article>
                 ))}
               </div>
             </div>

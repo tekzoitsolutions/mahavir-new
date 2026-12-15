@@ -55,7 +55,7 @@ export function renderClinicalIcon(name, props = {}, category = '') {
   return <IconComp {...props} />;
 }
 
-export default function ServiceCard({ service, index = 0, onEnquire }) {
+export default function ServiceCard({ service, index = 0, onEnquire, showReadMore = true, detailPath }) {
   const description = service.shortDescription || service.description || '';
 
   return (
@@ -148,19 +148,21 @@ export default function ServiceCard({ service, index = 0, onEnquire }) {
           flexWrap: 'wrap',
         }}
       >
-        <Link
-          to={`/services/${service.slug}`}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.4rem',
-            fontSize: '0.86rem',
-            fontWeight: 600,
-            color: '#8C6209',
-          }}
-        >
-          Read More <ArrowRight size={15} />
-        </Link>
+        {showReadMore && (
+          <Link
+            to={detailPath || `/services/${service.slug}`}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              fontSize: '0.86rem',
+              fontWeight: 600,
+              color: '#8C6209',
+            }}
+          >
+            Read More <ArrowRight size={15} />
+          </Link>
+        )}
 
         {onEnquire && (
           <button
